@@ -44,7 +44,7 @@ function Order(){
                 }
             }
         let result = [];
-        for(let a=1;a<50;a++){
+        for(let a=1;a<100;a++){
             let newAbc = {...abc,
                 orderId:'',
                 courier:{...abc.courier, partner:a%2?'URBANBOLT':''},
@@ -60,8 +60,10 @@ function Order(){
 
             result.push(newAbc)
         }
+     
         await PartnerService.bulkUpload({allRecord:result}).then((res)=>{
             allList();
+            alert(JSON.stringify(res.data.result, null, 2));
         }).catch((err)=>{
             console.log(err);
         })
@@ -86,7 +88,7 @@ function Order(){
                     </button>
 
                     <button onClick={uploadBulk}> Add Bulk Record </button>
-                     <button > Total Record({getRec.result.length}) </button>
+                     <button > Total Record({getRec?.result?.length}) </button>
             </div>
 
             <div className="row">

@@ -26,6 +26,7 @@ export const partnerSchema = z.object({
     authDetail:z.object({
         userName:   z.string().min(1,'userName is required'),
         password:   z.string().min(1, 'Password is required'),
+        secretKey:  z.string().min(1, 'secret key is required')
     }),
     status:z.string().default('ACTIVE'),
 });
@@ -33,7 +34,7 @@ export const partnerSchema = z.object({
 export const orderAdd = z.object({
     orderId:z.string().optional(),
     courier:z.object({
-        partner:z.string(),
+        partner:z.string().min(1, 'partner is required'),
         courierOrderId:z.string().optional(),
         awbNumber:z.string().optional()
     }),

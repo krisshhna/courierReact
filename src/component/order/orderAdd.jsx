@@ -37,9 +37,12 @@ const OrderAdd = ()=>{
 
     const onSubmit = async (data)=>{
         await PartnerService.createOrder(data).then((res)=>{
-            navigate('/orders');
+            console.log(res);
+            navigate('/order');
         }).catch((err)=>{
-            console.log(err);
+            console.log("Status:", err.response?.status);
+            console.log("Backend error:", err.response?.data);
+            console.log("Full error:", err);
         })
     }
     const errorRec = (err)=>{
@@ -59,11 +62,12 @@ const OrderAdd = ()=>{
                         <div className="rowVal">
                             <label>Courier Partner</label>
                             <select {...register(`courier.partner`)}>
+                                <option>Select option</option>
                                 {getRec.result.map((item,ind)=>(
                                     <option key={item.partnerCode} value={item.partnerCode}>{item.partnerName}</option>
                                 ))}
                             </select>
-                            {/* <input type="text" {...register(`courier.partner`)} placeholder="orderId"/> */}
+                            <span>{errors?.courier?.partner?.message}</span>
                         </div>
                     </div>
 

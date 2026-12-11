@@ -1,23 +1,25 @@
 import { useNavigate } from "react-router-dom";
 import { cfi, partnerSchema } from "../../common/common";
 import PartnerService from "../../service/partnerService";
+import { useEffect } from "react";
 
 function PartnerAdd(){
     let navigate = useNavigate();
+
     let {register, getValues, setValue, control, handleSubmit, formState:{isValid, errors}} = cfi.forms.useForm({
         mode:'onSubmit',
         resolver:cfi.forms.zodResolver(partnerSchema),
-        defaultValues:[{
-            partnerName:'', partnerCode:'',baseUrl:'', prefix:'', 
-            apiEndPoint:{genOrder:'', genMethod:'', canOrder:'', canMethod:'', trackOrder:'', trackMethod:''}, 
-            status:'',
-            authDetail:{userName:'', password:''}, originalReq:{}, originalRes:{}
-        }]
+        defaultValues:{
+            partnerName:'', partnerCode:'',baseUrl:'http:dummy.baseurl/', prefix:'', 
+            apiEndPoint:{genOrder:'dummy/create', genMethod:'GET', canOrder:'dummy/cancel', canMethod:'PATCH', trackOrder:'dummy/:id/track', trackMethod:'GET'}, 
+            status:'ACTIVE',
+            authDetail:{userName:'', password:'', secretKey:''}, originalReq:{}, originalRes:{}
+        }
     })
 
     const submitRecord = async(data)=>{
         await PartnerService.createPartner(data).then((res)=>{
-            console.log(res);
+            alert('Record added successfully!');
             navigate('/partner');
         }).catch((err)=>{
             console.log(err);
@@ -130,6 +132,12 @@ function PartnerAdd(){
                                         <label>Password</label>
                                         <input placeholder="password"  type="password" {...register(`authDetail.password`)}/>
                                         <span className="error">{errors?.authDetail?.password?.message}</span>
+                                </div>
+
+                                <div className="rowVal">
+                                        <label>Secret Key</label>
+                                        <input placeholder="password"  type="text" {...register(`authDetail.secretKey`)}/>
+                                        <span className="error">{errors?.authDetail?.secretKey?.message}</span>
                                 </div>
                             </div>
 
