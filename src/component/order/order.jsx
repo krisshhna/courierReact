@@ -47,7 +47,7 @@ function Order(){
         for(let a=1;a<100;a++){
             let newAbc = {...abc,
                 orderId:'',
-                courier:{...abc.courier, partner:a%2?'URBANBOLT':''},
+                courier:{...abc.courier, partner:a%2?'URBANBOLT':'Delhi'},
                 shipmentStatus:'',
                 requestPayload:{
                     ...abc.requestPayload,
@@ -63,7 +63,7 @@ function Order(){
      
         await PartnerService.bulkUpload({allRecord:result}).then((res)=>{
             allList();
-            alert(JSON.stringify(res.data.result, null, 2));
+            // alert(JSON.stringify(res.data.result, null, 2));
         }).catch((err)=>{
             console.log(err);
         })
@@ -131,14 +131,31 @@ function Order(){
                                     {item.tracking[item.tracking.length-1].shipmentStatus}
                                 </td>
                                 <td>
-                                    {item.tracking[item.tracking.length-1].shipmentStatus !== 'CANCELLED' && (
-                                        <button type="button" onClick={()=>changeStatus(item.orderId)}>StatusChange</button>
-                                    )}
+                                    {!['CANCELLED', 'FAILED','DELIVERED','NA'].includes(
+                                            item.tracking[item.tracking.length - 1]?.shipmentStatus
+                                        ) && (
+                                            <button
+                                                type="button"
+                                                onClick={() => changeStatus(item.orderId)}
+                                            >
+                                                StatusChange
+                                            </button>
+                                        )}
                                 </td>
                                 <td>
-                                    {item.tracking[item.tracking.length-1].shipmentStatus !== 'CANCELLED' &&  item.tracking[item.tracking.length-1].shipmentStatus !== 'DELIVERED'  && (
+                                    {/* {item.tracking[item.tracking.length-1].shipmentStatus !== 'CANCELLED' &&  item.tracking[item.tracking.length-1].shipmentStatus !== 'DELIVERED' && item.tracking[item.tracking.length-1].shipmentStatus !== 'FAILED'  && (
                                         <button type="button" onClick={()=>cancelItem(item.orderId)}>StatusChange</button>
-                                    )}
+                                    )} */}
+                                    {!['CANCELLED','DELIVERED','FAILED','REJECTED','NA'].includes(
+                                            item.tracking[item.tracking.length - 1]?.shipmentStatus
+                                        ) && (
+                                            <button
+                                                type="button"
+                                                onClick={() => cancelItem(item.orderId)}
+                                            >
+                                                Cancel
+                                            </button>
+                                        )}
                                 </td>
                             </tr>
                         ))}
